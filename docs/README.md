@@ -34,8 +34,8 @@ Stores the account balance and provides the read/write interface used by `Operat
 
 - The account starts with a balance of **1000.00**.
 - A debit is allowed only when the requested amount is no greater than the current balance; an insufficient-funds debit leaves the stored balance unchanged.
-- Credits are added to the balance. The program does not validate that a credit amount is positive.
-- The program does not validate that a debit amount is positive. In particular, a negative debit amount is not rejected by the insufficient-funds check.
+- Credits are added to the balance, and debits are allowed when the amount does not exceed the balance. Zero amounts are allowed; the COBOL program does not explicitly enforce positive amounts.
+- COBOL amount fields are unsigned. Negative or malformed console input conversion is not explicitly handled and may depend on the COBOL runtime.
 - Amounts and balances use COBOL numeric fields with six integer digits and two implied decimal places (`PIC 9(6)V99`).
 - The balance is held in working storage and is not persisted between program runs.
 - There is one shared account balance; student identity, separate student accounts, transaction history, and account-specific authorization are not implemented.
@@ -90,3 +90,17 @@ sequenceDiagram
         end
     end
 ```
+
+## Node.js application
+
+The COBOL account flow is implemented as a single Node.js application in `src/accounting/index.js`. It retains the menu options, initial `1000.00` balance, credit/debit calculations, insufficient-funds check, and in-memory account lifetime. Integer cents are used for exact decimal arithmetic. Inputs must be non-negative amounts with up to six integer digits and two decimal places; credits that exceed the COBOL balance field's maximum of `999999.99` are rejected without changing the balance.
+
+Run it from the accounting directory:
+
+```bash
+cd src/accounting
+npm install
+npm start
+```
+
+The application uses only Node.js built-in modules, so no third-party runtime dependencies are required. Run its tests with `npm test`. In VS Code, select **Run Accounting App** from the Run and Debug view.

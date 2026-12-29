@@ -1,6 +1,6 @@
 # COBOL Account Management System Test Plan
 
-This plan records the current behavior of the COBOL implementation as a baseline for business-stakeholder validation and future Node.js unit and integration tests. Run each case in a fresh application process unless its preconditions say otherwise. The COBOL balance is initialized to `1000.00` on each run and is not persisted between runs.
+This plan records the current behavior of the COBOL implementation as a baseline for business-stakeholder validation and Node.js migration. Run each case in a fresh application process unless its preconditions say otherwise. The COBOL balance is initialized to `1000.00` on each run and is not persisted between runs. The migrated application is covered by automated tests in `src/accounting/index.test.js`; its input validation and balance-overflow behavior are documented alongside the application.
 
 | Test Case ID | Test Case Description | Pre-conditions | Test Steps | Expected Result | Actual Result | Status (Pass/Fail) | Comments |
 |---|---|---|---|---|---|---|---|
